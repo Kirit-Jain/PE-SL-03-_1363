@@ -1,0 +1,57 @@
+resources:
+  jobs:
+    Sarathi_Logisitcs:
+      name: Sarathi Logisitcs
+      tasks:
+        - task_key: ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/kirit.ajain@gmail.com/PE-SL-03-_1363/sarathi_logitics/src/01_raw_ingestion
+            source: WORKSPACE
+        - task_key: trusted_data
+          depends_on:
+            - task_key: ingestion
+          notebook_task:
+            notebook_path: /Workspace/Users/kirit.ajain@gmail.com/PE-SL-03-_1363/sarathi_logitics/src/02_trusted
+              records
+            source: WORKSPACE
+          max_retries: 2
+          min_retry_interval_millis: 900000
+          disable_auto_optimization: true
+        - task_key: driver_history
+          depends_on:
+            - task_key: trusted_data
+          notebook_task:
+            notebook_path: /Workspace/Users/kirit.ajain@gmail.com/PE-SL-03-_1363/sarathi_logitics/src/03_driver_hostory
+            source: WORKSPACE
+          max_retries: 2
+          min_retry_interval_millis: 900000
+          disable_auto_optimization: true
+        - task_key: audit_and_qulity_checks
+          depends_on:
+            - task_key: driver_history
+          notebook_task:
+            notebook_path: /Workspace/Users/kirit.ajain@gmail.com/PE-SL-03-_1363/sarathi_logitics/src/05_quality_and_audit
+            source: WORKSPACE
+          min_retry_interval_millis: 900000
+          disable_auto_optimization: true
+        - task_key: business_data
+          depends_on:
+            - task_key: audit_and_qulity_checks
+          notebook_task:
+            notebook_path: /Workspace/Users/kirit.ajain@gmail.com/PE-SL-03-_1363/sarathi_logitics/src/04_business_data
+            source: WORKSPACE
+          min_retry_interval_millis: 900000
+          disable_auto_optimization: true
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog
+          default: sarathi_logistics
+        - name: reference_date
+          default: 2026-11-30T23:59:00
+        - name: event_delivery_number
+          default: "1"
+        - name: run_id
+          default: "{{job.run_id}}"
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/kirit.ajain@gmail.com/PE-SL-03-_1363/sarathi_logitics/src

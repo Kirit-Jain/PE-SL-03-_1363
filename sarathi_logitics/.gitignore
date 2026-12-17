@@ -1,0 +1,13 @@
+.databricks/
+build/
+dist/
+__pycache__/
+*.egg-info
+.venv/
+scratch/**
+!scratch/README.md
+**/explorations/**
+**/!explorations/README.md
+contract_qa_eval/
+late_delivery_credit_agent_eval/
+exception_note_eval/
